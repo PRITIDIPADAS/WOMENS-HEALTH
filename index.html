@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WomenWellBD - Complete women's health platform with period tracking, symptom checker, disease checker, cancer screening, STD checker, and emergency resources for Bangladesh">
+    <meta name="keywords" content="period tracker, symptom checker, disease checker, cancer screening, STD checker, women's health, Bangladesh, menstrual health, reproductive health">
+    <title>WomenWellBD - Complete Women's Health Companion</title>
+    <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+    <style>
+        /* ===================================
+           RESET & BASE STYLES
+           =================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light Theme - Beautiful Color Palette */
+            --primary: #e91e63;
+            --primary-dark: #c2185b;
+            --primary-light: #f8bbd0;
+            --secondary: #9c27b0;
+            --accent: #ff9800;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --info: #2196f3;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #fafafa;
+            --bg-tertiary: #f0f0f0;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+            --text-tertiary: #9e9e9e;
+            --border-color: #e0e0e0;
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+            
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-tertiary: #0f3460;
+            --text-primary: #eaeaea;
+            --text-secondary: #b0b0b0;
+            --text-tertiary: #757575;
+            --border-color: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ===================================
+           LAYOUT
+           =================================== */
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===================================
+           HEADER - Enhanced Design
+           =================================== */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* ===================================
+           NAVIGATION - Modern Design
+           =================================== */
+        .main-nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.375rem;
+            min-width: 85px;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: var(--primary);
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .nav-icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-label {
+            font-size: 0.8125rem;
+            letter-spacing: 0.5px;
+        }
+
+        .emergency-help-btn {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            border: none;
+            color: white;
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: var(--shadow-md);
+            animation: pulse 2s infinite;
+            backdrop-filter: blur(5px);
+        }
+
+        .emergency-help-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(244, 67, 54, 0); }
+        }
+
+        /* ===================================
+           MAIN CONTENT
+           =================================== */
+        .app-main {
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--bg-primary);
+            box-shadow: var(--shadow-lg);
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===================================
+           SECTION STYLES - Enhanced
+           =================================== */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* ===================================
+           HERO SECTION
+           =================================== */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: var(--radius-xl);
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===================================
+           TEST OPTIONS - Enhanced
+           =================================== */
+        .test-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .test-option-card {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .test-option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .test-option-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .test-option-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .test-option-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary-light) 0%, white 100%);
+            box-shadow: 0 8px 24px rgba(233, 30, 99, 0.2);
+        }
+
+        .test-option-card.selected::before {
+            transform: scaleX(1);
+        }
+
+        .test-option-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .test-option-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .test-option-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ===================================
+           DISEASE CATEGORIES - Modern
+           =================================== */
+        .disease-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .disease-category-card {
+            background: var(--bg-primary);
+            border-left: 5px solid var(--primary);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .disease-category-card:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+            border-left-width: 8px;
+        }
+
+        .disease-category-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .disease-category-count {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .disease-list {
+            display: none;
+            margin-top: 1.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .disease-list.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .disease-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+        }
+
+        .disease-item:hover {
+            background: var(--bg-secondary);
+            transform: translateX(4px);
+        }
+
+        .disease-item:last-child {
+            border-bottom: none;
+        }
+
+        .disease-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .disease-urgency {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            margin-left: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .urgency-low {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .urgency-moderate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .urgency-high {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .urgency-very-high {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        /* ===================================
+           CANCER SCREENING SECTION
+           =================================== */
+        .cancer-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-xl);
+            margin: 2rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cancer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .cancer-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cancer-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        .cancer-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cancer-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cancer-card-description {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        /* ===================================
+           STD CHECKER SECTION
+           =================================== */
+        .std-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: var(--text-primary);
+            padding: 2.5rem;
+            border-radius: var(--radius-xl);
+            margin: 2rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .std-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .std-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .std-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .std-card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--danger);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ===================================
+           CALENDAR STYLES
+           =================================== */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 500;
+            background: var(--bg-primary);
+        }
+
+        .calendar-day:hover {
+            background: var(--bg-tertiary);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .calendar-day.period {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .calendar-day.predicted {
+            background: var(--primary-light);
+            color: var(--text-primary);
+            border-color: var(--primary);
+        }
+
+        .calendar-day.fertile {
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+            color: white;
+        }
+
+        .calendar-day.ovulation {
+            background: linear-gradient(135deg, var(--accent) 0%, #ffb74d 100%);
+            color: white;
+        }
+
+        .calendar-day.spotting {
+            background: #ffcdd2;
+            color: var(--text-primary);
+        }
+
+        .calendar-day.today {
+            border: 3px solid var(--primary);
+            font-weight: 700;
+            box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.2);
+        }
+
+        /* ===================================
+           EMERGENCY CONTACTS
+           =================================== */
+        .emergency-section {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: var(--radius-xl);
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .emergency-number {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 1.5rem 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: -2px;
+        }
+
+        .helpline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .helpline-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .helpline-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+
+        .helpline-name {
+            font-size: 1.375rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .helpline-number {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #ffeb3b;
+            margin-bottom: 0.5rem;
+        }
+
+        .helpline-description {
+            font-size: 0.9375rem;
+            opacity: 0.95;
+        }
+
+        /* ===================================
+           BUTTONS - Enhanced
+           =================================== */
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-tertiary);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #d32f2f 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #388e3c 100%);
+            color: white;
+        }
+
+        .btn-large {
+            padding: 1.25rem 2.5rem;
+            font-size: 1.125rem;
+        }
+
+        /* ===================================
+           MODAL
+           =================================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--bg-primary);
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            padding: 2rem;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            position: sticky;
+            bottom: 0;
+            background: var(--bg-primary);
+        }
+
+        .close-modal-btn {
+            background: var(--bg-tertiary);
+            border: none;
+            cursor: pointer;
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .close-modal-btn:hover {
+            background: var(--text-tertiary);
+            transform: rotate(90deg);
+        }
+
+        /* ===================================
+           DISEASE DETAIL
+           =================================== */
+        .disease-detail {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .disease-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .disease-title-main {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .disease-category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+        }
+
+        .disease-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary);
+        }
+
+        .disease-section-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .symptom-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .symptom-tag {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #fce4ec 100%);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
+        .test-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .test-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+        }
+
+        .test-list li:last-child {
+            border-bottom: none;
+        }
+
+        .test-list li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .age-group-badge {
+            background: linear-gradient(135deg, var(--info) 0%, #1976d2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+        }
+
+        /* ===================================
+           QUICK ACTIONS
+           =================================== */
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .quick-action-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.25rem 2rem;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .quick-action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===================================
+           LOADING OVERLAY
+           =================================== */
+        .loading-overlay {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loading-overlay.hidden {
+            display: none;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(255,255,255,0.2);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 1.5rem;
+            font-size: 1.25rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* ===================================
+           FOOTER
+           =================================== */
+        .app-footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .footer-credits {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            opacity: 0.85;
+        }
+
+        /* ===================================
+           RESPONSIVE DESIGN
+           =================================== */
+        @media (max-width: 768px) {
+            .app-main {
+                padding: 1rem;
+                margin: 0.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .main-nav {
+                justify-content: center;
+            }
+
+            .nav-btn {
+                min-width: 70px;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .nav-label {
+                font-size: 0.6875rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .test-options {
+                grid-template-columns: 1fr;
+            }
+
+            .disease-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                max-height: 95vh;
+            }
+
+            .hero-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+
+            .emergency-number {
+                font-size: 3rem;
+            }
+        }
+
+        /* ===================================
+           ACCESSIBILITY
+           =================================== */
+        [data-accessibility="high-contrast"] {
+            --primary: #0000ff;
+            --primary-dark: #00008b;
+            --primary-light: #b3d9ff;
+            --text-primary: #000000;
+            --text-secondary: #000000;
+            --bg-primary: #ffffff;
+            --bg-secondary: #ffffff;
+            --border-color: #000000;
+        }
+
+        [data-accessibility="high-contrast"] .btn {
+            border: 2px solid #000000;
+        }
+
+        [data-accessibility="large-text"] body {
+            font-size: 1.125rem;
+        }
+
+        [data-accessibility="large-text"] .section-title {
+            font-size: 2.5rem;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 0.625rem 1.25rem;
+            z-index: 1000;
+            transition: top 0.3s;
+            font-weight: 700;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ===================================
+           ANIMATIONS
+           =================================== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="app-container" data-accessibility="normal" data-language="en">
+    
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" role="status" aria-label="Loading">
+        <div class="loading-spinner"></div>
+        <span class="loading-text">Loading WomenWellBD...</span>
+    </div>
+    
+    <!-- Header Section -->
+    <header class="app-header" role="banner">
+        <div class="header-content">
+            <div class="logo-section">
+                <button class="logo-btn" aria-label="WomenWellBD Home" onclick="navigateTo('home')">
+                    <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span class="logo-text">WomenWellBD</span>
+                </button>
+            </div>
+            
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="nav-btn active" data-view="home" aria-label="Home" aria-current="page" onclick="navigateTo('home')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-btn" data-view="calendar" aria-label="Period Tracker" onclick="navigateTo('calendar')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+                    </svg>
+                    <span class="nav-label">Tracker</span>
+                </button>
+                <button class="nav-btn" data-view="symptoms" aria-label="Symptom Checker" onclick="navigateTo('symptoms')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-1c0-2.33 4.67-3.5 7-3.5s7 1.17 7 3.5v1z"/>
+                    </svg>
+                    <span class="nav-label">Symptoms</span>
+                </button>
+                <button class="nav-btn" data-view="cancer" aria-label="Cancer Screening" onclick="navigateTo('cancer')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="nav-label">Cancer</span>
+                </button>
+                <button class="nav-btn" data-view="std" aria-label="STD Checker" onclick="navigateTo('std')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span class="nav-label">STD Check</span>
+                </button>
+                <button class="nav-btn" data-view="emergency" aria-label="Emergency Contacts" onclick="navigateTo('emergency')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                    <span class="nav-label">Emergency</span>
+                </button>
+                <button class="nav-btn" data-view="settings" aria-label="Settings" onclick="navigateTo('settings')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                        <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                    </svg>
+                    <span class="nav-label">Settings</span>
+                </button>
+            </nav>
+            
+            <button class="emergency-help-btn" aria-label="Emergency Help" onclick="navigateTo('emergency')">
+                <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="white">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <span>Emergency</span>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Content Area -->
+    <main class="app-main" id="main-content" role="main">
+        
+        <!-- Home View Section -->
+        <section class="view-section active" id="homeView" aria-labelledby="homeHeading">
+            <div class="hero-section">
+                <h1>Your Complete Women's Health Companion</h1>
+                <p>Track your menstrual cycle, check symptoms, access disease checkers, cancer screening, STD checks, and emergency healthcare resources in Bangladesh.</p>
+            </div>
+            
+            <div class="test-options">
+                <div class="test-option-card" onclick="selectTestOption('full')">
+                    <div class="test-option-icon">🔬</div>
+                    <div class="test-option-title">Full Health Checkup</div>
+                    <div class="test-option-description">Comprehensive screening for all health conditions including reproductive health, vitamin deficiencies, viral, bacterial, and parasitic diseases. Ideal for routine checkups or when you want a complete health assessment.</div>
+                </div>
+                
+                <div class="test-option-card" onclick="selectTestOption('specific')">
+                    <div class="test-option-icon">🎯</div>
+                    <div class="test-option-title">Specific Body System</div>
+                    <div class="test-option-description">Focus on particular areas like reproductive health, vitamin deficiencies, or infectious diseases. Choose from categories including typhoid, dengue, and more.</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">Quick Actions</h3>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="navigateTo('symptoms')">🩺 Check Symptoms</button>
+                    <button class="quick-action-btn" onclick="navigateTo('calendar')">📅 Track Period</button>
+                    <button class="quick-action-btn" onclick="navigateTo('cancer')">🎀 Cancer Screening</button>
+                    <button class="quick-action-btn" onclick="navigateTo('std')">🔬 STD Check</button>
+                    <button class="quick-action-btn" onclick="navigateTo('emergency')" style="background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);">🚨 Emergency Numbers</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">Health Categories</h3>
+                <div class="disease-categories" id="homeCategories">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Period Tracker View Section -->
+        <section class="view-section" id="calendarView" aria-labelledby="calendarHeading">
+            <h2 id="calendarHeading" class="section-title">Period Tracker & Cycle Calendar</h2>
+            
+            <div class="card">
+                <h3 class="card-title">Calendar</h3>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">Quick Actions</h3>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="logPeriod()">📝 Log Period</button>
+                    <button class="quick-action-btn" onclick="viewStats()">📊 View Statistics</button>
+                    <button class="quick-action-btn" onclick="navigateTo('symptoms')">💡 Check Symptoms</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Symptom Checker View Section -->
+        <section class="view-section" id="symptomsView" aria-labelledby="symptomsHeading">
+            <h2 id="symptomsHeading" class="section-title">Symptom Checker & Disease Database</h2>
+            
+            <div class="hero-section" style="padding: 2rem;">
+                <h2>What would you like to check?</h2>
+                <p>Select a test type to begin your health assessment</p>
+            </div>
+            
+            <div class="test-options">
+                <div class="test-option-card" onclick="selectTestOption('full')" id="fullTestOption">
+                    <div class="test-option-icon">🔬</div>
+                    <div class="test-option-title">Full Health Checkup</div>
+                    <div class="test-option-description">Complete screening for reproductive, vitamin deficiency, viral, bacterial, and parasitic diseases. Recommended for comprehensive health assessment.</div>
+                </div>
+                
+                <div class="test-option-card" onclick="selectTestOption('specific')" id="specificTestOption">
+                    <div class="test-option-icon">🎯</div>
+                    <div class="test-option-title">Specific Body System</div>
+                    <div class="test-option-description">Choose specific categories like reproductive health, vitamin deficiencies, infectious diseases (typhoid, dengue, etc.), or food poisoning.</div>
+                </div>
+            </div>
+            
+            <div id="categorySelection" class="card" style="display: none;">
+                <h3 class="card-title">Select Category</h3>
+                <div class="disease-categories" id="symptomCategories">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div id="diseaseList" class="card" style="display: none;">
+                <h3 class="card-title" id="selectedCategoryTitle">Diseases</h3>
+                <div id="diseaseItems">
+                    <!-- Disease items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Cancer Screening View Section -->
+        <section class="view-section" id="cancerView" aria-labelledby="cancerHeading">
+            <h2 id="cancerHeading" class="section-title">Cancer Screening</h2>
+            
+            <div class="hero-section" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+                <h1>Early Detection Saves Lives</h1>
+                <p>Regular screening and awareness of symptoms can lead to early detection and better outcomes.</p>
+            </div>
+            
+            <div class="cancer-section">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Women's Cancer Screening</h3>
+                <p style="opacity: 0.95; font-size: 1.125rem;">Click on any cancer type to learn about symptoms, risk factors, and recommended screenings.</p>
+                
+                <div class="cancer-grid">
+                    <div class="cancer-card" onclick="showCancerInfo('breast')">
+                        <div class="cancer-card-icon">🎀</div>
+                        <div class="cancer-card-title">Breast Cancer</div>
+                        <div class="cancer-card-description">Screening: Mammography, clinical breast exam, self-exam</div>
+                    </div>
+                    
+                    <div class="cancer-card" onclick="showCancerInfo('lung')">
+                        <div class="cancer-card-icon">🫁</div>
+                        <div class="cancer-card-title">Lung Cancer</div>
+                        <div class="cancer-card-description">Screening: Low-dose CT scan for high-risk individuals</div>
+                    </div>
+                    
+                    <div class="cancer-card" onclick="showCancerInfo('colorectal')">
+                        <div class="cancer-card-icon">🟤</div>
+                        <div class="cancer-card-title">Colorectal Cancer</div>
+                        <div class="cancer-card-description">Screening: Colonoscopy, fecal occult blood test</div>
+                    </div>
+                    
+                    <div class="cancer-card" onclick="showCancerInfo('cervical')">
+                        <div class="cancer-card-icon">🌸</div>
+                        <div class="cancer-card-title">Cervical Cancer</div>
+                        <div class="cancer-card-description">Screening: Pap smear, HPV testing, vaccination</div>
+                    </div>
+                    
+                    <div class="cancer-card" onclick="showCancerInfo('endometrial')">
+                        <div class="cancer-card-icon">🩺</div>
+                        <div class="cancer-card-title">Endometrial Cancer</div>
+                        <div class="cancer-card-description">Screening: Transvaginal ultrasound, endometrial biopsy</div>
+                    </div>
+                    
+                    <div class="cancer-card" onclick="showCancerInfo('ovarian')">
+                        <div class="cancer-card-icon">🔬</div>
+                        <div class="cancer-card-title">Ovarian Cancer</div>
+                        <div class="cancer-card-description">Screening: CA-125, transvaginal ultrasound, genetic testing</div>
+                    </div>
+                    
+                    <div class="cancer-card" onclick="showCancerInfo('skin')">
+                        <div class="cancer-card-icon">🧴</div>
+                        <div class="cancer-card-title">Skin Cancer</div>
+                        <div class="cancer-card-description">Screening: Skin examination, biopsy of suspicious lesions</div>
+                    </div>
+                    
+                    <div class="cancer-card" onclick="showCancerInfo('colon')">
+                        <div class="cancer-card-icon">🩺</div>
+                        <div class="cancer-card-title">Colon Cancer</div>
+                        <div class="cancer-card-description">Screening: Colonoscopy, sigmoidoscopy, stool tests</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- STD Checker View Section -->
+        <section class="view-section" id="stdView" aria-labelledby="stdHeading">
+            <h2 id="stdHeading" class="section-title">STD Checker & Sexual Health</h2>
+            
+            <div class="hero-section" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: var(--text-primary);">
+                <h1 style="color: var(--text-primary);">Protect Your Sexual Health</h1>
+                <p style="color: var(--text-secondary);">Learn about common STDs, their symptoms, and get information about testing and treatment.</p>
+            </div>
+            
+            <div class="std-section">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary);">Common STDs in Women</h3>
+                <p style="opacity: 0.9; font-size: 1.125rem; color: var(--text-secondary);">Click on any STD to learn about symptoms, testing, and treatment options.</p>
+                
+                <div class="std-grid">
+                    <div class="std-card" onclick="showSTDInfo('chlamydia')">
+                        <div class="std-card-title">🦠 Chlamydia</div>
+                        <p class="std-card-description">Often asymptomatic. Testing: NAAT from urine or swab.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('gonorrhea')">
+                        <div class="std-card-title">🦠 Gonorrhea</div>
+                        <p class="std-card-description">Thick discharge, pelvic pain. Testing: NAAT, culture.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('syphilis')">
+                        <div class="std-card-title">🦠 Syphilis</div>
+                        <p class="std-card-description">Painless sores, rash. Testing: VDRL/RPR, TPHA.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('hpv')">
+                        <div class="std-card-title">🦠 HPV</div>
+                        <p class="std-card-description">Genital warts, cervical cancer risk. Testing: DNA test, Pap smear.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('herpes')">
+                        <div class="std-card-title">🦠 Herpes (HSV)</div>
+                        <p class="std-card-description">Painful sores, tingling. Testing: PCR, antibody test.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('hiv')">
+                        <div class="std-card-title">🦠 HIV</div>
+                        <p class="std-card-description">Fever, weight loss. Testing: Antigen/antibody, viral load.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('trichomoniasis')">
+                        <div class="std-card-title">🦠 Trichomoniasis</div>
+                        <p class="std-card-description">Itching, discharge. Testing: Vaginal swab microscopy.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('hepatitis_bc')">
+                        <div class="std-card-title">🦠 Hepatitis B & C</div>
+                        <p class="std-card-description">Fatigue, jaundice. Testing: HBsAg, anti-HCV, liver function.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('bacterial_vaginosis')">
+                        <div class="std-card-title">🦠 Bacterial Vaginosis</div>
+                        <p class="std-card-description">Fishy odor, discharge. Testing: Vaginal pH, wet mount.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('yeast_infection')">
+                        <div class="std-card-title">🦠 Yeast Infection</div>
+                        <p class="std-card-description">Itching, thick discharge. Testing: Wet mount, culture.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('pid')">
+                        <div class="std-card-title">🦠 PID</div>
+                        <p class="std-card-description">Pelvic pain, fever. Testing: Pelvic exam, ultrasound, STI tests.</p>
+                    </div>
+                    
+                    <div class="std-card" onclick="showSTDInfo('pubic_lice')">
+                        <div class="std-card-title">🦠 Pubic Lice</div>
+                        <p class="std-card-description">Itching in pubic area. Testing: Visual examination.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Emergency View Section -->
+        <section class="view-section" id="emergencyView" aria-labelledby="emergencyHeading">
+            <h2 id="emergencyHeading" class="section-title">Emergency Contacts & Resources</h2>
+            
+            <div class="emergency-section">
+                <h3>National Emergency Service</h3>
+                <div class="emergency-number">999</div>
+                <p style="font-size: 1.25rem;">Call 999 for any emergency in Bangladesh</p>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">🧠 Mental Health & Psychosocial Helplines</h3>
+                <div class="helpline-grid">
+                    <div class="helpline-card">
+                        <div class="helpline-name">Kaan Pete Roi</div>
+                        <div class="helpline-number">01779554391 / 01779554392</div>
+                        <div class="helpline-description">Mental Health & Psychosocial helpline</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Moner Bondhu</div>
+                        <div class="helpline-number">1776632344</div>
+                        <div class="helpline-description">Mental Health & Psychosocial helpline</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Sajida Foundation</div>
+                        <div class="helpline-number">9678771511</div>
+                        <div class="helpline-description">GBV/SRHR/psychosocial support (9 am-5 pm)</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Dosh Unisher Mor</div>
+                        <div class="helpline-number">9612600600</div>
+                        <div class="helpline-description">GBV/SRHR/psychosocial support</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">📞 Additional Mental Health Helplines</h3>
+                <div class="helpline-grid">
+                    <div class="helpline-card">
+                        <div class="helpline-name">Helpline 1</div>
+                        <div class="helpline-number">01688709965 / 01688709966</div>
+                        <div class="helpline-description">Mental Health & Psychosocial helpline</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Helpline 2</div>
+                        <div class="helpline-number">1985275286</div>
+                        <div class="helpline-description">Mental Health & Psychosocial helpline</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Helpline 3</div>
+                        <div class="helpline-number">1852035634</div>
+                        <div class="helpline-description">Mental Health & Psychosocial helpline</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Helpline 4</div>
+                        <div class="helpline-number">1517969150</div>
+                        <div class="helpline-description">Mental Health & Psychosocial helpline</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">🏥 Healthcare Emergency Numbers</h3>
+                <div class="helpline-grid">
+                    <div class="helpline-card">
+                        <div class="helpline-name">Ambulance Service</div>
+                        <div class="helpline-number">999</div>
+                        <div class="helpline-description">National emergency ambulance service</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Fire Service</div>
+                        <div class="helpline-number">990</div>
+                        <div class="helpline-description">Fire and rescue services</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Police</div>
+                        <div class="helpline-number">999</div>
+                        <div class="helpline-description">Emergency police assistance</div>
+                    </div>
+                    
+                    <div class="helpline-card">
+                        <div class="helpline-name">Health Directorate</div>
+                        <div class="helpline-number">16619</div>
+                        <div class="helpline-description">Health information and services</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Settings View Section -->
+        <section class="view-section" id="settingsView" aria-labelledby="settingsHeading">
+            <h2 id="settingsHeading" class="section-title">Settings</h2>
+            
+            <div class="card">
+                <h3 class="card-title">🎨 Appearance</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="themeSelect" style="font-weight: 600; margin-right: 0.5rem;">Theme:</label>
+                    <select id="themeSelect" onchange="changeTheme(this.value)" style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 1rem;">
+                        <option value="light">Light Mode</option>
+                        <option value="dark">Dark Mode</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="font-weight: 600; cursor: pointer;">
+                        <input type="checkbox" id="highContrastToggle" onchange="toggleHighContrast()" style="margin-right: 0.5rem;">
+                        High Contrast Mode
+                    </label>
+                </div>
+                <div>
+                    <label style="font-weight: 600; cursor: pointer;">
+                        <input type="checkbox" id="largeTextToggle" onchange="toggleLargeText()" style="margin-right: 0.5rem;">
+                        Large Text
+                    </label>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">🔒 Privacy & Data</h3>
+                <p style="margin-bottom: 1rem; font-size: 1rem;">All your data is stored locally on your device. No data is sent to any server. Your health information remains private and secure.</p>
+                <button class="btn btn-danger" onclick="clearAllData()" style="margin-top: 1rem;">Clear All Data</button>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">ℹ️ About</h3>
+                <p style="font-size: 1.125rem;"><strong>WomenWellBD</strong> - Version 1.0.0</p>
+                <p style="margin-top: 0.75rem; font-size: 1rem;">A comprehensive women's health platform for Bangladesh featuring period tracking, symptom checking, disease database, cancer screening, STD information, and emergency resources.</p>
+                <p style="margin-top: 1rem; font-size: 0.9375rem; color: var(--text-secondary);"><em>Medical Disclaimer: This app is for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider for medical concerns.</em></p>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Disease Detail Modal -->
+    <div class="modal-overlay" id="diseaseDetailModal" role="dialog" aria-modal="true" aria-labelledby="diseaseDetailTitle" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="diseaseDetailTitle" class="modal-title">Disease Details</h3>
+                <button class="close-modal-btn" aria-label="Close modal" onclick="closeModal('diseaseDetailModal')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body" id="diseaseDetailBody">
+                <!-- Disease details will be populated by JavaScript -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('diseaseDetailModal')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cancer Info Modal -->
+    <div class="modal-overlay" id="cancerInfoModal" role="dialog" aria-modal="true" aria-labelledby="cancerInfoTitle" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="cancerInfoTitle" class="modal-title">Cancer Information</h3>
+                <button class="close-modal-btn" aria-label="Close modal" onclick="closeModal('cancerInfoModal')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body" id="cancerInfoBody">
+                <!-- Cancer information will be populated by JavaScript -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('cancerInfoModal')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- STD Info Modal -->
+    <div class="modal-overlay" id="stdInfoModal" role="dialog" aria-modal="true" aria-labelledby="stdInfoTitle" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="stdInfoTitle" class="modal-title">STD Information</h3>
+                <button class="close-modal-btn" aria-label="Close modal" onclick="closeModal('stdInfoModal')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body" id="stdInfoBody">
+                <!-- STD information will be populated by JavaScript -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('stdInfoModal')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p class="footer-text">WomenWellBD - Your Complete Women's Health Companion</p>
+            <p class="footer-credits">Created by Pritidip Adas | jenzcore1@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===================================
+        // DISEASE DATABASE - COMPREHENSIVE
+        // ===================================
+        const DiseaseDatabase = {
+            categories: [
+                {
+                    id: 'reproductive',
+                    name: 'Reproductive / Gynecologic Diseases',
+                    icon: '🏥',
+                    diseases: [
+                        {
+                            id: 'endometriosis',
+                            name: 'Endometriosis',
+                            symptoms: ['Pelvic pain', 'Dysmenorrhea', 'Dyspareunia (pain during intercourse)', 'Heavy menstrual bleeding', 'Infertility', 'Lower back pain', 'Fatigue', 'Bloating', 'Mood swings'],
+                            riskFactors: ['Early menarche', 'Short cycles', 'Family history', 'Nulliparity', 'High estrogen exposure'],
+                            ageGroup: '15-45',
+                            urgency: 'Moderate',
+                            recommendedTests: ['Transvaginal pelvic ultrasound', 'Pelvic MRI', 'Diagnostic laparoscopy', 'CA-125 (adjunct)'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'pid',
+                            name: 'Pelvic Inflammatory Disease (PID)',
+                            symptoms: ['Lower abdominal pain', 'Fever', 'Abnormal vaginal discharge', 'Pain during sex', 'Irregular menstrual bleeding', 'Nausea', 'Fatigue'],
+                            riskFactors: ['Multiple sexual partners', 'History of STIs', 'IUD insertion'],
+                            ageGroup: '15-50',
+                            urgency: 'High',
+                            recommendedTests: ['Pelvic examination', 'Vaginal swab (STI testing)', 'Ultrasound', 'CRP/ESR'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'pcos',
+                            name: 'Polycystic Ovary Syndrome (PCOS)',
+                            symptoms: ['Irregular periods', 'Excess hair growth', 'Acne', 'Weight gain', 'Infertility', 'Thinning hair', 'Dark skin patches'],
+                            riskFactors: ['Family history', 'Insulin resistance', 'Obesity'],
+                            ageGroup: '15-45',
+                            urgency: 'Moderate',
+                            recommendedTests: ['Pelvic ultrasound', 'Hormone panel (LH, FSH, testosterone)', 'Glucose tolerance test', 'Lipid profile'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'fibroids',
+                            name: 'Uterine Fibroids',
+                            symptoms: ['Heavy menstrual bleeding', 'Pelvic pressure/pain', 'Frequent urination', 'Constipation', 'Back pain', 'Difficulty emptying bladder'],
+                            riskFactors: ['Family history', 'Obesity', 'Early menstruation', 'African American ethnicity'],
+                            ageGroup: '30-50',
+                            urgency: 'Low to Moderate',
+                            recommendedTests: ['Pelvic ultrasound', 'MRI', 'CBC (check for anemia)'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'ovarian_cysts',
+                            name: 'Ovarian Cysts',
+                            symptoms: ['Pelvic pain', 'Bloating', 'Fullness in abdomen', 'Pain during intercourse', 'Irregular periods'],
+                            riskFactors: ['Hormonal problems', 'Pregnancy', 'Endometriosis', 'Pelvic infections'],
+                            ageGroup: '15-50',
+                            urgency: 'Low to Moderate',
+                            recommendedTests: ['Pelvic ultrasound', 'CA-125', 'Pregnancy test'],
+                            fullTestRecommended: false
+                        }
+                    ]
+                },
+                {
+                    id: 'vitamin',
+                    name: 'Vitamin & Mineral Deficiencies',
+                    icon: '💊',
+                    diseases: [
+                        {
+                            id: 'iron_deficiency',
+                            name: 'Iron Deficiency Anemia',
+                            symptoms: ['Fatigue', 'Pallor', 'Exertional dyspnea', 'Pica', 'Brittle nails', 'Headache', 'Dizziness', 'Cognitive difficulty'],
+                            riskFactors: ['Adolescents', 'Menstruating women with heavy bleeding', 'Pregnancy', 'Poor diet', 'GI blood loss'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate to high if symptomatic',
+                            recommendedTests: ['CBC (microcytic anemia)', 'Ferritin', 'Iron/TIBC', 'Reticulocyte count'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'vitamin_d_deficiency',
+                            name: 'Vitamin D Deficiency',
+                            symptoms: ['Bone pain', 'Muscle weakness', 'Fatigue', 'Delayed growth in children', 'Frequent fractures', 'Mood changes'],
+                            riskFactors: ['Low sun exposure', 'Dark skin', 'Obesity', 'Elderly', 'Malabsorption'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate',
+                            recommendedTests: ['Serum 25-OH vitamin D', 'Calcium', 'PTH', 'Alkaline phosphatase'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'vitamin_b12_deficiency',
+                            name: 'Vitamin B12 Deficiency',
+                            symptoms: ['Fatigue', 'Pallor', 'Megaloblastic anemia', 'Peripheral neuropathy', 'Cognitive changes', 'Balance issues'],
+                            riskFactors: ['Vegans/vegetarians', 'Pernicious anemia', 'Gastric surgery', 'Elderly'],
+                            ageGroup: 'All ages',
+                            urgency: 'High if neurological signs',
+                            recommendedTests: ['Serum B12', 'Methylmalonic acid (MMA)', 'Homocysteine', 'CBC'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'folate_deficiency',
+                            name: 'Folate (B9) Deficiency',
+                            symptoms: ['Megaloblastic anemia', 'Fatigue', 'Pallor', 'Glossitis', 'Neural tube defect risk in pregnancy'],
+                            riskFactors: ['Pregnant women', 'Poor diet', 'Alcoholism', 'Anticonvulsants', 'Malabsorption'],
+                            ageGroup: 'All ages',
+                            urgency: 'High in pregnancy',
+                            recommendedTests: ['Serum folate', 'RBC folate', 'CBC', 'Homocysteine'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'calcium_deficiency',
+                            name: 'Calcium Deficiency',
+                            symptoms: ['Muscle cramps', 'Paresthesia', 'Tetany', 'Long-term: osteopenia/osteoporosis'],
+                            riskFactors: ['Postmenopausal women', 'Low dairy intake', 'Vitamin D deficiency'],
+                            ageGroup: 'All ages',
+                            urgency: 'High if acute hypocalcemia',
+                            recommendedTests: ['Serum calcium', 'Vitamin D', 'PTH'],
+                            fullTestRecommended: false
+                        }
+                    ]
+                },
+                {
+                    id: 'viral',
+                    name: 'Viral Diseases',
+                    icon: '🦠',
+                    diseases: [
+                        {
+                            id: 'hpv',
+                            name: 'Human Papillomavirus (HPV)',
+                            symptoms: ['Often asymptomatic', 'Abnormal vaginal bleeding', 'Pelvic pain', 'Dyspareunia', 'Genital warts'],
+                            riskFactors: ['Multiple sexual partners', 'Early sexual activity', 'Weakened immunity'],
+                            ageGroup: '15-50',
+                            urgency: 'Moderate',
+                            recommendedTests: ['HPV DNA test', 'Pap smear', 'Colposcopy if abnormal'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'hiv',
+                            name: 'HIV/AIDS',
+                            symptoms: ['Persistent fever', 'Recurrent infections', 'Unexplained weight loss', 'Night sweats', 'Chronic fatigue', 'Swollen lymph nodes'],
+                            riskFactors: ['Unprotected sex', 'Blood transfusion history', 'Needle sharing'],
+                            ageGroup: 'All ages',
+                            urgency: 'High',
+                            recommendedTests: ['HIV antigen/antibody test', 'HIV RNA (viral load)', 'CD4 count'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'hepatitis_bc',
+                            name: 'Hepatitis B & C',
+                            symptoms: ['Extreme fatigue', 'Loss of appetite', 'Nausea', 'Yellowing of eyes or skin (jaundice)', 'Abdominal discomfort'],
+                            riskFactors: ['Blood exposure', 'IV drugs', 'Unsafe medical procedures'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate to high',
+                            recommendedTests: ['HBsAg', 'Anti-HCV antibody', 'Liver function tests', 'Viral load'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'herpes',
+                            name: 'Herpes Simplex Virus (HSV)',
+                            symptoms: ['Painful genital sores', 'Tingling/burning', 'Fever during first infection', 'Swollen lymph nodes'],
+                            riskFactors: ['Sexual contact with infected partner'],
+                            ageGroup: '15-50',
+                            urgency: 'Moderate',
+                            recommendedTests: ['PCR from lesion swab', 'HSV antibody test'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'dengue',
+                            name: 'Dengue Fever',
+                            symptoms: ['Sudden high fever', 'Severe body/joint pain', 'Headache', 'Eye pain', 'Fatigue', 'Rash'],
+                            riskFactors: ['Travel or residence in endemic area', 'Mosquito exposure'],
+                            ageGroup: 'All ages',
+                            urgency: 'High',
+                            recommendedTests: ['Dengue NS1 antigen', 'Dengue IgM/IgG antibodies', 'CBC (platelets)'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'zika',
+                            name: 'Zika Virus',
+                            symptoms: ['Mild fever', 'Skin rash', 'Joint pain', 'Red eyes', 'Fatigue'],
+                            riskFactors: ['Travel to endemic areas', 'Mosquito exposure', 'Pregnancy'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate, high in pregnancy',
+                            recommendedTests: ['RT-PCR (blood/urine)', 'Zika IgM antibody test'],
+                            fullTestRecommended: true
+                        }
+                    ]
+                },
+                {
+                    id: 'bacterial',
+                    name: 'Bacterial Diseases',
+                    icon: '🔬',
+                    diseases: [
+                        {
+                            id: 'typhoid',
+                            name: 'Typhoid Fever',
+                            symptoms: ['Prolonged fever', 'Weakness', 'Abdominal pain', 'Diarrhea or constipation', 'Loss of appetite', 'Rose spots'],
+                            riskFactors: ['Contaminated food/water', 'Travel to endemic areas', 'Poor sanitation'],
+                            ageGroup: 'All ages',
+                            urgency: 'High',
+                            recommendedTests: ['Blood culture', 'Widal test (less reliable)', 'CBC', 'Liver function tests'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'uti_severe',
+                            name: 'Urinary Tract Infection (Severe)',
+                            symptoms: ['Burning during urination', 'Frequent urination', 'Fever', 'Back/flank pain', 'Cloudy/bloody urine'],
+                            riskFactors: ['Female sex', 'Sexual activity', 'Urinary obstruction', 'Diabetes'],
+                            ageGroup: 'All ages',
+                            urgency: 'High',
+                            recommendedTests: ['Urine routine exam', 'Urine culture', 'Blood tests if severe'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'syphilis',
+                            name: 'Syphilis',
+                            symptoms: ['Painless genital sore', 'Skin rash', 'Fever', 'Neurological symptoms if untreated'],
+                            riskFactors: ['Sexual contact', 'Multiple partners'],
+                            ageGroup: '15-50',
+                            urgency: 'Moderate to high',
+                            recommendedTests: ['VDRL/RPR', 'TPHA/FTA-ABS'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'chlamydia',
+                            name: 'Chlamydia',
+                            symptoms: ['Often asymptomatic', 'Pelvic pain', 'Abnormal discharge', 'Painful urination', 'Infertility risk'],
+                            riskFactors: ['Sexually active young adults', 'Multiple partners'],
+                            ageGroup: '15-50',
+                            urgency: 'Moderate',
+                            recommendedTests: ['NAAT (PCR) from urine or swab'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'gonorrhea',
+                            name: 'Gonorrhea',
+                            symptoms: ['Thick vaginal discharge', 'Pelvic pain', 'Painful urination', 'Irregular bleeding'],
+                            riskFactors: ['Sexual activity', 'Multiple partners'],
+                            ageGroup: '15-50',
+                            urgency: 'Moderate',
+                            recommendedTests: ['NAAT (PCR)', 'Culture for resistance testing'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'tuberculosis',
+                            name: 'Tuberculosis (TB)',
+                            symptoms: ['Chronic cough', 'Night sweats', 'Weight loss', 'Fever', 'Fatigue'],
+                            riskFactors: ['Close contact with TB patient', 'Weakened immune system', 'Malnutrition'],
+                            ageGroup: 'All ages',
+                            urgency: 'High',
+                            recommendedTests: ['Sputum smear & culture', 'GeneXpert (TB PCR)', 'Chest X-ray'],
+                            fullTestRecommended: true
+                        }
+                    ]
+                },
+                {
+                    id: 'parasitic',
+                    name: 'Parasitic Diseases',
+                    icon: '🪱',
+                    diseases: [
+                        {
+                            id: 'trichomoniasis',
+                            name: 'Trichomoniasis',
+                            symptoms: ['Vaginal itching', 'Burning sensation', 'Foul-smelling discharge', 'Pain during urination'],
+                            riskFactors: ['Sexual contact', 'Multiple partners'],
+                            ageGroup: '15-50',
+                            urgency: 'Moderate',
+                            recommendedTests: ['Vaginal swab microscopy', 'NAAT (PCR)'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'malaria',
+                            name: 'Malaria',
+                            symptoms: ['Cyclical fever', 'Chills', 'Sweating', 'Headache', 'Severe weakness'],
+                            riskFactors: ['Travel to endemic area', 'Mosquito exposure'],
+                            ageGroup: 'All ages',
+                            urgency: 'High',
+                            recommendedTests: ['Peripheral blood smear', 'Rapid malaria antigen test'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'toxoplasmosis',
+                            name: 'Toxoplasmosis',
+                            symptoms: ['Mild fever', 'Muscle aches', 'Swollen lymph nodes', 'Often silent'],
+                            riskFactors: ['Pregnancy', 'Immunocompromised', 'Cat exposure'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate, high in pregnancy',
+                            recommendedTests: ['Toxoplasma IgM/IgG', 'PCR in pregnancy'],
+                            fullTestRecommended: true
+                        },
+                        {
+                            id: 'hookworm',
+                            name: 'Hookworm Infection',
+                            symptoms: ['Extreme fatigue', 'Pale skin', 'Dizziness', 'Abdominal discomfort'],
+                            riskFactors: ['Poor sanitation', 'Barefoot exposure in endemic areas'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate',
+                            recommendedTests: ['Stool examination', 'CBC (anemia)'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'amoebiasis',
+                            name: 'Amoebiasis',
+                            symptoms: ['Abdominal pain', 'Persistent diarrhea', 'Blood in stool', 'Fever'],
+                            riskFactors: ['Contaminated food/water', 'Travel'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate to high',
+                            recommendedTests: ['Stool microscopy', 'Stool antigen test', 'PCR'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'giardiasis',
+                            name: 'Giardiasis',
+                            symptoms: ['Prolonged watery diarrhea', 'Bloating', 'Gas', 'Nausea', 'Weight loss'],
+                            riskFactors: ['Contaminated water', 'Poor sanitation', 'Daycare attendance'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate',
+                            recommendedTests: ['Stool ova & parasites', 'Antigen test', 'PCR'],
+                            fullTestRecommended: false
+                        }
+                    ]
+                },
+                {
+                    id: 'food_poisoning',
+                    name: 'Food Poisoning / Gastroenteritis',
+                    icon: '🍔',
+                    diseases: [
+                        {
+                            id: 'salmonella',
+                            name: 'Salmonella spp.',
+                            symptoms: ['Fever', 'Diarrhea (may be bloody)', 'Abdominal pain', 'Nausea', 'Vomiting'],
+                            riskFactors: ['Raw/undercooked eggs/poultry', 'Contaminated produce'],
+                            ageGroup: 'All ages',
+                            urgency: 'High',
+                            incubation: '6-72 hours',
+                            recommendedTests: ['Stool culture/PCR'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'campylobacter',
+                            name: 'Campylobacter jejuni',
+                            symptoms: ['Abdominal pain', 'Bloody diarrhea', 'Cramps', 'Fever', 'Nausea'],
+                            riskFactors: ['Raw/undercooked poultry', 'Unpasteurized milk'],
+                            ageGroup: 'All ages',
+                            urgency: 'High',
+                            incubation: '2-5 days',
+                            recommendedTests: ['Stool culture/PCR'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'norovirus',
+                            name: 'Norovirus',
+                            symptoms: ['Vomiting', 'Watery diarrhea', 'Mild fever', 'Nausea', 'Abdominal cramps'],
+                            riskFactors: ['Contaminated food/water', 'Close contact with infected person'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate',
+                            incubation: '12-48 hours',
+                            recommendedTests: ['Stool PCR'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'ehec',
+                            name: 'E. coli (EHEC/STEC)',
+                            symptoms: ['Severe abdominal cramps', 'Bloody diarrhea', 'Vomiting', 'Low fever'],
+                            riskFactors: ['Undercooked ground beef', 'Contaminated produce', 'Unpasteurized milk'],
+                            ageGroup: 'All ages',
+                            urgency: 'Very High (children/elderly)',
+                            incubation: '1-8 days',
+                            recommendedTests: ['Stool PCR/toxin testing'],
+                            fullTestRecommended: false
+                        },
+                        {
+                            id: 'staph_aureus',
+                            name: 'Staphylococcus aureus toxin',
+                            symptoms: ['Vomiting', 'Cramps', 'Nausea', 'Diarrhea'],
+                            riskFactors: ['Improperly stored food'],
+                            ageGroup: 'All ages',
+                            urgency: 'Moderate',
+                            incubation: '1-6 hours',
+                            recommendedTests: ['Stool toxin assay'],
+                            fullTestRecommended: false
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // ===================================
+        // CANCER INFORMATION DATABASE
+        // ===================================
+        const CancerDatabase = {
+            breast: {
+                name: 'Breast Cancer',
+                icon: '🎀',
+                symptoms: [
+                    'Lump in breast or underarm',
+                    'Change in breast size or shape',
+                    'Dimpling of breast skin',
+                    'Nipple changes (inversion, discharge)',
+                    'Redness or scaling of nipple or breast skin',
+                    'Swelling in armpit',
+                    'Breast pain'
+                ],
+                riskFactors: [
+                    'Age (risk increases with age)',
+                    'Family history of breast cancer',
+                    'BRCA1/BRCA2 gene mutations',
+                    'Early menstruation (before 12)',
+                    'Late menopause (after 55)',
+                    'No children or first child after 30',
+                    'Hormone replacement therapy',
+                    'Alcohol consumption',
+                    'Obesity',
+                    'Radiation exposure'
+                ],
+                screening: [
+                    'Monthly breast self-exam',
+                    'Clinical breast exam by doctor',
+                    'Mammography (annually from age 40-50)',
+                    'Breast MRI for high-risk women',
+                    'Genetic testing for BRCA mutations'
+                ],
+                prevention: [
+                    'Maintain healthy weight',
+                    'Regular physical exercise',
+                    'Limit alcohol intake',
+                    'Breastfeed if possible',
+                    'Avoid long-term hormone therapy',
+                    'Regular screening'
+                ]
+            },
+            lung: {
+                name: 'Lung Cancer',
+                icon: '🫁',
+                symptoms: [
+                    'Persistent cough that worsens',
+                    'Coughing up blood',
+                    'Chest pain',
+                    'Shortness of breath',
+                    'Hoarseness',
+                    'Weight loss',
+                    'Loss of appetite',
+                    'Fatigue',
+                    'Recurring infections'
+                ],
+                riskFactors: [
+                    'Cigarette smoking (primary risk)',
+                    'Secondhand smoke exposure',
+                    'Radon exposure',
+                    'Asbestos exposure',
+                    'Air pollution',
+                    'Family history',
+                    'Previous radiation therapy'
+                ],
+                screening: [
+                    'Low-dose CT scan (for high-risk smokers aged 50-80)',
+                    'Chest X-ray (less effective)',
+                    'Sputum cytology'
+                ],
+                prevention: [
+                    'Don\'t smoke or quit smoking',
+                    'Avoid secondhand smoke',
+                    'Test home for radon',
+                    'Avoid asbestos exposure',
+                    'Eat diet rich in fruits and vegetables'
+                ]
+            },
+            colorectal: {
+                name: 'Colorectal Cancer',
+                icon: '🟤',
+                symptoms: [
+                    'Change in bowel habits',
+                    'Rectal bleeding',
+                    'Blood in stool',
+                    'Abdominal pain/cramps',
+                    'Unexplained weight loss',
+                    'Fatigue',
+                    'Anemia',
+                    'Narrow stools'
+                ],
+                riskFactors: [
+                    'Age (risk increases after 50)',
+                    'Family history',
+                    'Inflammatory bowel disease',
+                    'Personal history of polyps',
+                    'Diet high in red/processed meats',
+                    'Sedentary lifestyle',
+                    'Obesity',
+                    'Smoking',
+                    'Alcohol consumption'
+                ],
+                screening: [
+                    'Colonoscopy (every 10 years)',
+                    'Fecal occult blood test (annually)',
+                    'Fecal immunochemical test (annually)',
+                    'Flexible sigmoidoscopy (every 5 years)',
+                    'CT colonography (every 5 years)'
+                ],
+                prevention: [
+                    'Eat high-fiber diet',
+                    'Limit red/processed meats',
+                    'Regular exercise',
+                    'Maintain healthy weight',
+                    'Limit alcohol',
+                    'Don\'t smoke',
+                    'Regular screening'
+                ]
+            },
+            cervical: {
+                name: 'Cervical Cancer',
+                icon: '🌸',
+                symptoms: [
+                    'Vaginal bleeding after intercourse',
+                    'Unusual vaginal discharge',
+                    'Pelvic pain',
+                    'Pain during intercourse',
+                    'Bleeding between periods',
+                    'Bleeding after menopause'
+                ],
+                riskFactors: [
+                    'HPV infection (primary risk)',
+                    'Multiple sexual partners',
+                    'Early sexual activity',
+                    'Weakened immune system',
+                    'Smoking',
+                    'Long-term oral contraceptive use',
+                    'Multiple pregnancies'
+                ],
+                screening: [
+                    'Pap smear (every 3 years from age 21)',
+                    'HPV testing (every 5 years from age 30)',
+                    'HPV vaccination',
+                    'Co-testing (Pap + HPV) every 5 years'
+                ],
+                prevention: [
+                    'HPV vaccination (ages 9-26)',
+                    'Regular Pap smears',
+                    'Safe sex practices',
+                    'Quit smoking',
+                    'Limit sexual partners'
+                ]
+            },
+            endometrial: {
+                name: 'Endometrial (Uterine) Cancer',
+                icon: '🩺',
+                symptoms: [
+                    'Abnormal vaginal bleeding',
+                    'Bleeding after menopause',
+                    'Pelvic pain',
+                    'Unusual vaginal discharge',
+                    'Pain during intercourse',
+                    'Unintended weight loss'
+                ],
+                riskFactors: [
+                    'Age (most common after 50)',
+                    'Obesity',
+                    'Hormone therapy (estrogen only)',
+                    'Never been pregnant',
+                    'Late menopause',
+                    'Polycystic ovary syndrome (PCOS)',
+                    'Family history',
+                    'Diabetes',
+                    'Breast cancer treatment (tamoxifen)'
+                ],
+                screening: [
+                    'Transvaginal ultrasound',
+                    'Endometrial biopsy',
+                    'Hysteroscopy',
+                    'Dilation and curettage (D&C)'
+                ],
+                prevention: [
+                    'Maintain healthy weight',
+                    'Exercise regularly',
+                    'Use combination hormone therapy if needed',
+                    'Consider oral contraceptives (may lower risk)',
+                    'Report abnormal bleeding to doctor'
+                ]
+            },
+            ovarian: {
+                name: 'Ovarian Cancer',
+                icon: '🔬',
+                symptoms: [
+                    'Bloating or abdominal swelling',
+                    'Pelvic or abdominal pain',
+                    'Difficulty eating/feeling full quickly',
+                    'Urinary urgency or frequency',
+                    'Fatigue',
+                    'Upset stomach',
+                    'Back pain',
+                    'Pain during intercourse',
+                    'Constipation'
+                ],
+                riskFactors: [
+                    'Age (most common after 50)',
+                    'Family history',
+                    'BRCA1/BRCA2 gene mutations',
+                    'Never been pregnant',
+                    'Endometriosis',
+                    'Hormone therapy after menopause',
+                    'Obesity',
+                    'Personal history of breast cancer'
+                ],
+                screening: [
+                    'CA-125 blood test (not routine)',
+                    'Transvaginal ultrasound',
+                    'Pelvic examination',
+                    'Genetic testing for high-risk women'
+                ],
+                prevention: [
+                    'Oral contraceptives (may lower risk)',
+                    'Pregnancy and breastfeeding',
+                    'Tubal ligation/hysterectomy',
+                    'Maintain healthy weight',
+                    'Know family history'
+                ]
+            },
+            skin: {
+                name: 'Skin Cancer',
+                icon: '🧴',
+                symptoms: [
+                    'New growth on skin',
+                    'Change in existing mole',
+                    'Sore that doesn\'t heal',
+                    'Red patches',
+                    'Shiny bumps',
+                    'Scar-like areas',
+                    'ABCDE signs of melanoma: Asymmetry, Border irregularity, Color variation, Diameter >6mm, Evolving'
+                ],
+                riskFactors: [
+                    'UV radiation exposure (sun/tanning beds)',
+                    'Fair skin',
+                    'History of sunburns',
+                    'Family history of skin cancer',
+                    'Weakened immune system',
+                    'Exposure to radiation/chemicals',
+                    'Many moles'
+                ],
+                screening: [
+                    'Regular skin self-exam',
+                    'Annual skin examination by dermatologist',
+                    'Biopsy of suspicious lesions',
+                    'Dermoscopy'
+                ],
+                prevention: [
+                    'Use broad-spectrum sunscreen (SPF 30+)',
+                    'Avoid peak sun hours (10 AM - 4 PM)',
+                    'Wear protective clothing',
+                    'Avoid tanning beds',
+                    'Regular skin checks'
+                ]
+            },
+            colon: {
+                name: 'Colon Cancer',
+                icon: '🩺',
+                symptoms: [
+                    'Change in bowel habits',
+                    'Rectal bleeding',
+                    'Blood in stool',
+                    'Abdominal discomfort',
+                    'Weakness or fatigue',
+                    'Unexplained weight loss',
+                    'Iron deficiency anemia'
+                ],
+                riskFactors: [
+                    'Age (risk increases after 50)',
+                    'Family history',
+                    'Personal history of polyps',
+                    'Inflammatory bowel disease',
+                    'Diet low in fiber, high in fat',
+                    'Sedentary lifestyle',
+                    'Obesity',
+                    'Smoking',
+                    'Heavy alcohol use'
+                ],
+                screening: [
+                    'Colonoscopy (gold standard)',
+                    'Fecal occult blood test',
+                    'Flexible sigmoidoscopy',
+                    'CT colonography',
+                    'Stool DNA test'
+                ],
+                prevention: [
+                    'Eat high-fiber diet with fruits/vegetables',
+                    'Limit red and processed meats',
+                    'Exercise regularly',
+                    'Maintain healthy weight',
+                    'Limit alcohol',
+                    'Don\'t smoke',
+                    'Regular screening'
+                ]
+            }
+        };
+
+        // ===================================
+        // STD INFORMATION DATABASE
+        // ===================================
+        const STDDatabase = {
+            chlamydia: {
+                name: 'Chlamydia',
+                symptoms: ['Often asymptomatic', 'Abnormal vaginal discharge', 'Burning during urination', 'Lower abdominal pain', 'Pain during intercourse', 'Bleeding between periods'],
+                testing: ['NAAT (PCR) from urine or vaginal swab', 'Urine culture', 'Gonorrhea co-testing recommended'],
+                treatment: 'Antibiotics (azithromycin or doxycycline)',
+                complications: ['Pelvic inflammatory disease', 'Infertility', 'Ectopic pregnancy', 'Increased HIV risk'],
+                prevention: ['Condom use', 'Regular testing', 'Mutual monogamy', 'Partner notification and treatment']
+            },
+            gonorrhea: {
+                name: 'Gonorrhea',
+                symptoms: ['Thick yellow/green discharge', 'Burning during urination', 'Increased urination', 'Pelvic pain', 'Bleeding between periods', 'Sore throat (if oral sex)'],
+                testing: ['NAAT (PCR)', 'Culture for resistance testing', 'Co-testing for chlamydia'],
+                treatment: 'Antibiotics (ceftriaxone + azithromycin)',
+                complications: ['PID', 'Infertility', 'Disseminated gonococcal infection'],
+                prevention: ['Condom use', 'Regular screening', 'Partner treatment']
+            },
+            syphilis: {
+                name: 'Syphilis',
+                symptoms: ['Primary: Painless genital sore', 'Secondary: Skin rash, fever, swollen lymph nodes', 'Latent: No symptoms', 'Tertiary: Organ damage'],
+                testing: ['VDRL/RPR (screening)', 'TPHA/FTA-ABS (confirmatory)', 'Darkfield microscopy'],
+                treatment: 'Penicillin G (doxycycline if allergic)',
+                complications: ['Neurosyphilis', 'Cardiovascular syphilis', 'Congenital syphilis'],
+                prevention: ['Condom use', 'Regular testing', 'Partner treatment', 'Prenatal screening']
+            },
+            hpv: {
+                name: 'Human Papillomavirus (HPV)',
+                symptoms: ['Genital warts', 'Often asymptomatic', 'Abnormal Pap smear results', 'Precancerous cervical changes'],
+                testing: ['HPV DNA test', 'Pap smear', 'Visual inspection'],
+                treatment: 'Treat warts (cryotherapy, topical), monitor for cervical changes',
+                complications: ['Cervical cancer', '***** cancer', 'Oropharyngeal cancer', 'Genital warts'],
+                prevention: ['HPV vaccination', 'Condom use', 'Regular Pap smears/HPV testing']
+            },
+            herpes: {
+                name: 'Herpes Simplex Virus (HSV)',
+                symptoms: ['Painful genital blisters/sores', 'Tingling/burning before outbreak', 'Flu-like symptoms (first outbreak)', 'Recurrent outbreaks'],
+                testing: ['PCR from lesion swab', 'HSV antibody blood test', 'Viral culture'],
+                treatment: 'Antivirals (acyclovir, valacyclovir, famciclovir)',
+                complications: ['Neonatal herpes', 'Increased HIV transmission risk', 'Psychological impact'],
+                prevention: ['Avoid contact during outbreaks', 'Condom use (reduces but doesn\'t eliminate risk)', 'Antiviral suppressive therapy']
+            },
+            hiv: {
+                name: 'HIV/AIDS',
+                symptoms: ['Acute: Fever, rash, swollen lymph nodes (2-4 weeks)', 'Chronic: Often asymptomatic for years', 'AIDS: Opportunistic infections, weight loss'],
+                testing: ['HIV antigen/antibody test', 'HIV RNA (viral load)', 'CD4 count'],
+                treatment: 'Antiretroviral therapy (ART)',
+                complications: ['AIDS-defining illnesses', 'Opportunistic infections', 'Certain cancers'],
+                prevention: ['Condom use', 'PrEP (pre-exposure prophylaxis)', 'Regular testing', 'Needle exchange programs']
+            },
+            trichomoniasis: {
+                name: 'Trichomoniasis',
+                symptoms: ['Vaginal itching/irritation', 'Foul-smelling fishy discharge', 'Burning during urination', 'Discomfort during intercourse'],
+                testing: ['Vaginal swab microscopy (wet mount)', 'NAAT (PCR)', 'Culture'],
+                treatment: 'Antibiotics (metronidazole or tinidazole)',
+                complications: ['Increased HIV transmission risk', 'Preterm delivery (in pregnancy)', 'PID'],
+                prevention: ['Condom use', 'Mutual monogamy', 'Partner treatment']
+            },
+            hepatitis_bc: {
+                name: 'Hepatitis B & C',
+                symptoms: ['Fatigue', 'Loss of appetite', 'Nausea', 'Jaundice (yellow skin/eyes)', 'Abdominal pain', 'Dark urine'],
+                testing: ['HBsAg (hepatitis B surface antigen)', 'Anti-HCV antibody', 'Liver function tests', 'Viral load'],
+                treatment: 'Antivirals (hepatitis B: entecavir/tenofovir; hepatitis C: direct-acting antivirals)',
+                complications: ['Liver cirrhosis', 'Liver cancer', 'Liver failure'],
+                prevention: ['Hepatitis B vaccination', 'Safe sex practices', 'Avoid sharing needles', 'Safe blood transfusions']
+            },
+            bacterial_vaginosis: {
+                name: 'Bacterial Vaginosis',
+                symptoms: ['Thin gray/white discharge', 'Fishy odor (especially after sex)', 'Vaginal itching', 'Burning during urination'],
+                testing: ['Vaginal pH test', 'Wet mount microscopy', 'Whiff test (KOH)'],
+                treatment: 'Antibiotics (metronidazole or clindamycin)',
+                complications: ['Increased STD risk', 'PID', 'Preterm delivery (in pregnancy)'],
+                prevention: ['Avoid douching', 'Limit sexual partners', 'Use condoms']
+            },
+            yeast_infection: {
+                name: 'Yeast Infection (Candidiasis)',
+                symptoms: ['Thick white discharge (cottage cheese)', 'Intense itching', 'Redness/swelling', 'Burning sensation'],
+                testing: ['Wet mount microscopy', 'Culture', 'pH test (normal pH)'],
+                treatment: 'Antifungals (fluconazole oral, clotrimazole/miconazole topical)',
+                complications: ['Recurrent infections', 'Systemic infection (rare, in immunocompromised)'],
+                prevention: ['Avoid douching', 'Change out of wet clothes', 'Control blood sugar if diabetic', 'Avoid antibiotics unless necessary']
+            },
+            pid: {
+                name: 'Pelvic Inflammatory Disease (PID)',
+                symptoms: ['Lower abdominal pain', 'Fever', 'Unusual vaginal discharge', 'Pain during intercourse', 'Irregular bleeding', 'Nausea/vomiting'],
+                testing: ['Pelvic examination', 'Cervical cultures', 'Ultrasound', 'CRP/ESR'],
+                treatment: 'Broad-spectrum antibiotics',
+                complications: ['Infertility', 'Ectopic pregnancy', 'Chronic pelvic pain', 'Tubo-ovarian abscess'],
+                prevention: ['Treat STIs promptly', 'Condom use', 'Regular STI screening', 'Avoid douching']
+            },
+            pubic_lice: {
+                name: 'Pubic Lice (Crabs)',
+                symptoms: ['Intense itching in pubic area', 'Visible lice or eggs', 'Small blue spots where lice bite'],
+                testing: ['Visual examination', 'Microscopic examination'],
+                treatment: 'Permethrin cream, pyrethrins with piperonyl butoxide',
+                complications: ['Secondary bacterial infection (from scratching)', 'Psychological distress'],
+                prevention: ['Avoid close contact with infected persons', 'Wash bedding/clothing in hot water', 'Avoid sharing towels/clothing']
+            }
+        };
+
+        // ===================================
+        // APPLICATION STATE
+        // ===================================
+        let currentView = 'home';
+        let selectedTestOption = null;
+        let selectedCategory = null;
+        let periodData = JSON.parse(localStorage.getItem('periodData')) || {};
+
+        // ===================================
+        // INITIALIZATION
+        // ===================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing WomenWellBD...');
+            
+            // Hide loading overlay after initialization
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+                console.log('WomenWellBD initialized successfully');
+            }, 800);
+            
+            // Load settings
+            loadSettings();
+            
+            // Render initial content
+            renderCategories();
+            renderCalendar();
+        });
+
+        // ===================================
+        // NAVIGATION
+        // ===================================
+        function navigateTo(view) {
+            currentView = view;
+            
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.view === view) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Show/hide sections
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const targetSection = document.getElementById(view + 'View');
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===================================
+        // SYMPTOM CHECKER
+        // ===================================
+        function selectTestOption(option) {
+            selectedTestOption = option;
+            
+            // Update UI
+            document.querySelectorAll('.test-option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            if (option === 'full') {
+                document.getElementById('fullTestOption').classList.add('selected');
+                showAllDiseases();
+            } else if (option === 'specific') {
+                document.getElementById('specificTestOption').classList.add('selected');
+                document.getElementById('categorySelection').style.display = 'block';
+                document.getElementById('diseaseList').style.display = 'none';
+            }
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('symptomCategories');
+            const homeContainer = document.getElementById('homeCategories');
+            
+            if (container) {
+                container.innerHTML = '';
+            }
+            if (homeContainer) {
+                homeContainer.innerHTML = '';
+            }
+            
+            DiseaseDatabase.categories.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'disease-category-card';
+                card.innerHTML = `
+                    <div class="disease-category-title">
+                        ${category.icon} ${category.name}
+                        <span class="disease-category-count">${category.diseases.length}</span>
+                    </div>
+                `;
+                card.onclick = () => showCategoryDiseases(category.id);
+                
+                if (container) {
+                    container.appendChild(card);
+                }
+                
+                // Also add to home
+                const homeCard = card.cloneNode(true);
+                homeCard.onclick = () => {
+                    navigateTo('symptoms');
+                    setTimeout(() => showCategoryDiseases(category.id), 100);
+                };
+                if (homeContainer) {
+                    homeContainer.appendChild(homeCard);
+                }
+            });
+        }
+
+        function showCategoryDiseases(categoryId) {
+            selectedCategory = categoryId;
+            const category = DiseaseDatabase.categories.find(cat => cat.id === categoryId);
+            
+            if (!category) return;
+            
+            document.getElementById('categorySelection').style.display = 'none';
+            document.getElementById('diseaseList').style.display = 'block';
+            document.getElementById('selectedCategoryTitle').textContent = category.name;
+            
+            const diseaseItemsContainer = document.getElementById('diseaseItems');
+            diseaseItemsContainer.innerHTML = '';
+            
+            category.diseases.forEach(disease => {
+                const item = document.createElement('div');
+                item.className = 'disease-item';
+                
+                const urgencyClass = getUrgencyClass(disease.urgency);
+                
+                item.innerHTML = `
+                    <div class="disease-name">${disease.name}</div>
+                    <span class="disease-urgency ${urgencyClass}">${disease.urgency}</span>
+                `;
+                item.onclick = () => showDiseaseDetail(category.id, disease.id);
+                diseaseItemsContainer.appendChild(item);
+            });
+        }
+
+        function showAllDiseases() {
+            document.getElementById('categorySelection').style.display = 'none';
+            document.getElementById('diseaseList').style.display = 'block';
+            document.getElementById('selectedCategoryTitle').textContent = 'All Diseases (Full Health Checkup)';
+            
+            const diseaseItemsContainer = document.getElementById('diseaseItems');
+            diseaseItemsContainer.innerHTML = '';
+            
+            DiseaseDatabase.categories.forEach(category => {
+                const categoryHeader = document.createElement('div');
+                categoryHeader.style.marginTop = '2rem';
+                categoryHeader.style.marginBottom = '1rem';
+                categoryHeader.style.paddingBottom = '0.5rem';
+                categoryHeader.style.borderBottom = '2px solid var(--border-color)';
+                categoryHeader.innerHTML = `<strong>${category.icon} ${category.name}</strong>`;
+                diseaseItemsContainer.appendChild(categoryHeader);
+                
+                category.diseases.forEach(disease => {
+                    const item = document.createElement('div');
+                    item.className = 'disease-item';
+                    
+                    const urgencyClass = getUrgencyClass(disease.urgency);
+                    
+                    item.innerHTML = `
+                        <div class="disease-name">${disease.name}</div>
+                        <span class="disease-urgency ${urgencyClass}">${disease.urgency}</span>
+                    `;
+                    item.onclick = () => showDiseaseDetail(category.id, disease.id);
+                    diseaseItemsContainer.appendChild(item);
+                });
+            });
+        }
+
+        function getUrgencyClass(urgency) {
+            const lowerUrgency = urgency.toLowerCase();
+            if (lowerUrgency.includes('very high')) return 'urgency-very-high';
+            if (lowerUrgency.includes('high')) return 'urgency-high';
+            if (lowerUrgency.includes('moderate')) return 'urgency-moderate';
+            return 'urgency-low';
+        }
+
+        function showDiseaseDetail(categoryId, diseaseId) {
+            const category = DiseaseDatabase.categories.find(cat => cat.id === categoryId);
+            const disease = category.diseases.find(d => d.id === diseaseId);
+            
+            if (!disease) return;
+            
+            const modal = document.getElementById('diseaseDetailModal');
+            const title = document.getElementById('diseaseDetailTitle');
+            const body = document.getElementById('diseaseDetailBody');
+            
+            title.textContent = disease.name;
+            
+            const urgencyClass = getUrgencyClass(disease.urgency);
+            
+            body.innerHTML = `
+                <div class="disease-detail">
+                    <div class="disease-header">
+                        <div>
+                            <h2 class="disease-title-main">${disease.name}</h2>
+                            <span class="disease-category-badge">${category.icon} ${category.name}</span>
+                            <span class="age-group-badge" style="margin-left: 0.5rem;">Age: ${disease.ageGroup}</span>
+                            <span class="disease-urgency ${urgencyClass}" style="margin-left: 0.5rem;">${disease.urgency} Urgency</span>
+                        </div>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">🩺 Symptoms</h4>
+                        <div class="symptom-list">
+                            ${disease.symptoms.map(s => `<span class="symptom-tag">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">⚠️ Risk Factors</h4>
+                        <ul class="test-list">
+                            ${disease.riskFactors.map(r => `<li>${r}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">🔬 Recommended Tests</h4>
+                        <ul class="test-list">
+                            ${disease.recommendedTests.map(t => `<li>${t}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        // ===================================
+        // CANCER INFORMATION
+        // ===================================
+        function showCancerInfo(cancerId) {
+            const cancer = CancerDatabase[cancerId];
+            
+            if (!cancer) return;
+            
+            const modal = document.getElementById('cancerInfoModal');
+            const title = document.getElementById('cancerInfoTitle');
+            const body = document.getElementById('cancerInfoBody');
+            
+            title.textContent = cancer.icon + ' ' + cancer.name;
+            
+            body.innerHTML = `
+                <div class="disease-detail">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">${cancer.name}</h3>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">🩺 Symptoms</h4>
+                        <ul class="test-list">
+                            ${cancer.symptoms.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">⚠️ Risk Factors</h4>
+                        <ul class="test-list">
+                            ${cancer.riskFactors.map(r => `<li>${r}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">🔬 Screening & Tests</h4>
+                        <ul class="test-list">
+                            ${cancer.screening.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">💪 Prevention</h4>
+                        <ul class="test-list">
+                            ${cancer.prevention.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        // ===================================
+        // STD INFORMATION
+        // ===================================
+        function showSTDInfo(stdId) {
+            const std = STDDatabase[stdId];
+            
+            if (!std) return;
+            
+            const modal = document.getElementById('stdInfoModal');
+            const title = document.getElementById('stdInfoTitle');
+            const body = document.getElementById('stdInfoBody');
+            
+            title.textContent = '🦠 ' + std.name;
+            
+            body.innerHTML = `
+                <div class="disease-detail">
+                    <h3 style="color: var(--danger); margin-bottom: 1.5rem; font-size: 1.5rem;">${std.name}</h3>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">🩺 Symptoms</h4>
+                        <ul class="test-list">
+                            ${std.symptoms.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">🔬 Testing</h4>
+                        <ul class="test-list">
+                            ${std.testing.map(t => `<li>${t}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">💊 Treatment</h4>
+                        <p style="font-size: 1rem; line-height: 1.6;">${std.treatment}</p>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">⚠️ Complications</h4>
+                        <ul class="test-list">
+                            ${std.complications.map(c => `<li>${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="disease-section">
+                        <h4 class="disease-section-title">💪 Prevention</h4>
+                        <ul class="test-list">
+                            ${std.prevention.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        // ===================================
+        // CALENDAR FUNCTIONS
+        // ===================================
+        function renderCalendar() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            if (!calendarGrid) return;
+            
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            const startingDay = firstDay.getDay();
+            const totalDays = lastDay.getDate();
+            
+            // Weekday headers
+            const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            calendarGrid.innerHTML = '';
+            
+            weekdays.forEach(day => {
+                const header = document.createElement('div');
+                header.style.textAlign = 'center';
+                header.style.fontWeight = '700';
+                header.style.padding = '0.5rem';
+                header.style.color = 'var(--text-secondary)';
+                header.textContent = day;
+                calendarGrid.appendChild(header);
+            });
+            
+            // Empty cells for days before the first day
+            for (let i = 0; i < startingDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-day';
+                emptyCell.style.visibility = 'hidden';
+                calendarGrid.appendChild(emptyCell);
+            }
+            
+            // Days of the month
+            for (let day = 1; day <= totalDays; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'calendar-day';
+                dayCell.textContent = day;
+                
+                // Mark today
+                if (day === today.getDate()) {
+                    dayCell.classList.add('today');
+                }
+                
+                // Simulate some period days (for demo)
+                if (day >= 5 && day <= 9) {
+                    dayCell.classList.add('period');
+                } else if (day >= 19 && day <= 23) {
+                    dayCell.classList.add('predicted');
+                } else if (day >= 14 && day <= 16) {
+                    dayCell.classList.add('fertile');
+                } else if (day === 15) {
+                    dayCell.classList.add('ovulation');
+                }
+                
+                dayCell.onclick = () => {
+                    alert(`You clicked on ${day} ${new Date(currentYear, currentMonth, 1).toLocaleString('default', { month: 'long' })} ${currentYear}`);
+                };
+                
+                calendarGrid.appendChild(dayCell);
+            }
+        }
+
+        function logPeriod() {
+            alert('Period logging feature - In a full implementation, this would open a modal to log period details.');
+        }
+
+        function viewStats() {
+            alert('Statistics feature - In a full implementation, this would show cycle analytics and statistics.');
+        }
+
+        // ===================================
+        // MODAL FUNCTIONS
+        // ===================================
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // ===================================
+        // SETTINGS FUNCTIONS
+        // ===================================
+        function loadSettings() {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('themeSelect').value = theme;
+            
+            const highContrast = localStorage.getItem('highContrast') === 'true';
+            document.getElementById('highContrastToggle').checked = highContrast;
+            document.body.setAttribute('data-accessibility', highContrast ? 'high-contrast' : 'normal');
+            
+            const largeText = localStorage.getItem('largeText') === 'true';
+            document.getElementById('largeTextToggle').checked = largeText;
+            document.body.setAttribute('data-accessibility', largeText ? 'large-text' : (highContrast ? 'high-contrast' : 'normal'));
+        }
+
+        function changeTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+
+        function toggleHighContrast() {
+            const isEnabled = document.getElementById('highContrastToggle').checked;
+            document.body.setAttribute('data-accessibility', isEnabled ? 'high-contrast' : 'normal');
+            localStorage.setItem('highContrast', isEnabled);
+        }
+
+        function toggleLargeText() {
+            const isEnabled = document.getElementById('largeTextToggle').checked;
+            const highContrast = document.getElementById('highContrastToggle').checked;
+            document.body.setAttribute('data-accessibility', isEnabled ? 'large-text' : (highContrast ? 'high-contrast' : 'normal'));
+            localStorage.setItem('largeText', isEnabled);
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all data? This cannot be undone.')) {
+                localStorage.clear();
+                alert('All data has been cleared.');
+                location.reload();
+            }
+        }
+
+        // ===================================
+        // KEYBOARD NAVIGATION
+        // ===================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
